@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TaskEarn Pakistan — Learn, Complete Tasks, Earn Points</title>
+<style>
+:root{--bg:#0b1020;--panel:#121a30;--panel2:#18233e;--text:#eef3ff;--muted:#9aa9c7;--a:#6ee7b7;--b:#60a5fa;--line:#263653}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#1d3560 0,transparent 34%),var(--bg);color:var(--text);font:15px/1.5 system-ui,Arial,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px max(5vw,18px);border-bottom:1px solid var(--line);position:sticky;top:0;background:#0b1020eF;backdrop-filter:blur(12px);z-index:5}
+.logo{font-weight:850;font-size:21px;letter-spacing:-.7px}.logo span{color:var(--a)}nav{display:flex;gap:18px}nav a{color:var(--muted);text-decoration:none;font-size:14px}.wrap{width:min(1100px,92%);margin:auto}
+.hero{padding:62px 0 38px;display:grid;grid-template-columns:1.2fr .8fr;gap:25px;align-items:center}.eyebrow{color:var(--a);font-weight:700;text-transform:uppercase;letter-spacing:1.5px;font-size:12px}
+h1{font-size:clamp(36px,6vw,60px);line-height:1.05;letter-spacing:-2px;margin:12px 0}h1 span{color:var(--a)}p{color:var(--muted)}
+.btn{border:0;border-radius:12px;padding:12px 17px;background:linear-gradient(120deg,var(--a),#a7f3d0);color:#062219;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block}.btn.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+.hero-card,.card,.balance{background:linear-gradient(145deg,var(--panel),#10182b);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 15px 50px #0003}
+.balance{background:linear-gradient(130deg,#153b3a,#152a4a);padding:25px}.balance small{color:#c0d9d5}.amount{font-size:38px;font-weight:850;margin:5px 0}.statrow{display:flex;gap:12px;margin-top:18px}.stat{flex:1;background:#ffffff12;padding:12px;border-radius:12px}.stat b{display:block;font-size:18px}
+section{padding:28px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:17px}h2{font-size:26px;margin:0} .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card h3{margin:8px 0 4px}.card p{margin:4px 0 14px;font-size:14px}.pill{font-size:11px;color:var(--a);background:#6ee7b71a;border:1px solid #6ee7b733;border-radius:30px;padding:4px 9px}
+.task-top{display:flex;justify-content:space-between;align-items:center}.reward{font-weight:800;color:var(--a)}.socials{display:flex;flex-wrap:wrap;gap:10px}.social{display:flex;align-items:center;gap:9px;padding:12px 15px;background:var(--panel);border:1px solid var(--line);border-radius:14px;color:var(--text);text-decoration:none}.social b{font-size:19px}
+.notice{border:1px solid #8b6b2d;background:#392d173d;color:#f5d99a;padding:13px 15px;border-radius:12px;font-size:13px}
+form{display:grid;gap:12px}input,select{width:100%;padding:13px;border-radius:11px;border:1px solid var(--line);background:#0c1427;color:var(--text)}label{font-size:13px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px;margin-top:30px}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#e7fff5;color:#062219;padding:12px 18px;border-radius:12px;font-weight:700;display:none;z-index:10;box-shadow:0 8px 30px #0005}
+@media(max-width:760px){nav{display:none}.hero{grid-template-columns:1fr;padding-top:40px}.grid{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.statrow{flex-direction:row}}
+</style>
+</head>
+<body>
+<header><div class="logo">Task<span>Earn</span> PK</div><nav><a href="#tasks">Tasks</a><a href="#community">Social</a><a href="#wallet">Wallet</a><a href="#about">About</a></nav><a class="btn secondary" href="#wallet">My Wallet</a></header>
+<main class="wrap">
+<section class="hero">
+ <div><div class="eyebrow">A smarter way to spend your spare time</div><h1>Complete small tasks.<br><span>Collect points.</span></h1><p>Explore simple online activities, learn new skills and collect demo points. Clear task rules and transparent rewards.</p><a class="btn" href="#tasks">Explore Tasks →</a></div>
+ <div class="balance"><small>YOUR DEMO POINTS BALANCE</small><div class="amount" id="heroPoints">120 <span style="font-size:16px">PTS</span></div><div class="statrow"><div class="stat"><b id="doneCount">0</b><small>Tasks done</small></div><div class="stat"><b>5</b><small>Tasks available</small></div></div></div>
+</section>
+<div class="notice">Demo website: points and withdrawals are simulated only. No real money is earned or transferred. A real rewards service needs verified task partners, secure accounts, clear terms, fraud checks and approved payment-provider integration. Minors must involve a parent/guardian.</div>
+<section id="tasks">
+ <div class="section-head"><div><div class="eyebrow">Earn points</div><h2>Available tasks</h2></div><p>Finish a task to add demo points to your balance.</p></div>
+ <div class="grid">
+  <article class="card"><div class="task-top"><span class="pill">Quick quiz</span><span class="reward">+20 PTS</span></div><h3>General knowledge quiz</h3><p>Answer a short set of general knowledge questions.</p><button class="btn" onclick="completeTask('quiz',20)">Complete task</button></article>
+  <article class="card"><div class="task-top"><span class="pill">Survey</span><span class="reward">+30 PTS</span></div><h3>Student study survey</h3><p>Share feedback about online learning tools.</p><button class="btn" onclick="completeTask('survey',30)">Complete task</button></article>
+  <article class="card"><div class="task-top"><span class="pill">Data entry</span><span class="reward">+25 PTS</span></div><h3>Organize sample data</h3><p>Practice sorting a small sample list of information.</p><button class="btn" onclick="completeTask('data',25)">Complete task</button></article>
+  <article class="card"><div class="task-top"><span class="pill">Learning</span><span class="reward">+15 PTS</span></div><h3>Digital safety basics</h3><p>Read basic online safety tips and answer a question.</p><button class="btn" onclick="completeTask('safety',15)">Complete task</button></article>
+  <article class="card"><div class="task-top"><span class="pill">Feedback</span><span class="reward">+20 PTS</span></div><h3>Website usability feedback</h3><p>Review a sample page and share usability feedback.</p><button class="btn" onclick="completeTask('feedback',20)">Complete task</button></article>
+  <article class="card"><div class="task-top"><span class="pill">Practice</span><span class="reward">+10 PTS</span></div><h3>Typing practice</h3><p>Complete a short typing practice activity.</p><button class="btn" onclick="completeTask('typing',10)">Complete task</button></article>
+ </div>
+</section>
+<section id="community">
+ <div class="section-head"><div><div class="eyebrow">Stay connected</div><h2>Our social community</h2></div><p>Official community links can be added by the site owner.</p></div>
+ <div class="socials">
+  <a class="social" href="#" onclick="demoLink(event)"><b>➤</b> Telegram</a>
+  <a class="social" href="#" onclick="demoLink(event)"><b>◉</b> WhatsApp</a>
+  <a class="social" href="#" onclick="demoLink(event)"><b>◎</b> Instagram</a>
+  <a class="social" href="#" onclick="demoLink(event)"><b>♪</b> TikTok</a>
+  <a class="social" href="#" onclick="demoLink(event)"><b>▶</b> YouTube</a>
+  <a class="social" href="#" onclick="demoLink(event)"><b>f</b> Facebook</a>
+ </div><p style="font-size:12px">Replace the sample links with your own official channel URLs before publishing.</p>
+</section>
+<section id="wallet">
+ <div class="section-head"><div><div class="eyebrow">Points overview</div><h2>Wallet & withdrawal request</h2></div></div>
+ <div class="grid" style="grid-template-columns:1fr 1fr">
+  <div class="card"><div class="eyebrow">Available balance</div><div class="amount"><span id="walletPoints">120</span> <span style="font-size:15px">PTS</span></div><p>Points are sample demo values and do not have a cash value.</p></div>
+  <div class="card"><h3>Request a demo withdrawal</h3><form onsubmit="requestWithdrawal(event)"><label for="method">Payment method</label><select id="method"><option>Easypaisa</option><option>JazzCash</option></select><label for="account">Wallet number (demo only)</label><input id="account" placeholder="03XXXXXXXXX" inputmode="numeric" required><label for="points">Points requested</label><input id="points" type="number" min="1" placeholder="e.g. 100" required><button class="btn" type="submit">Submit demo request</button></form><p style="font-size:12px">This form does not send or store payment details and cannot transfer funds.</p></div>
+ </div>
+</section>
+<section id="about"><div class="card"><div class="eyebrow">About TaskEarn PK</div><h2>Simple. Transparent. Skill-focused.</h2><p>TaskEarn PK is a starter demo for a micro-task rewards platform. Before a real launch, the owner must publish accurate terms, privacy policy, task verification rules, support details and payment arrangements. Never pay a fee to unlock a promised reward.</p></div></section>
+</main>
+<footer><div class="wrap">© 2026 TaskEarn PK · Demo project · <span>Privacy</span> · <span>Terms</span></div></footer>
+<div id="toast" role="status"></div>
+<script>
+let points=120, completed=new Set();
+function showToast(message){const t=document.getElementById('toast');t.textContent=message;t.style.display='block';setTimeout(()=>t.style.display='none',2600)}
+function render(){document.getElementById('heroPoints').innerHTML=points+' <span style="font-size:16px">PTS</span>';document.getElementById('walletPoints').textContent=points;document.getElementById('doneCount').textContent=completed.size}
+function completeTask(id,reward){if(completed.has(id)){showToast('You have already completed this demo task.');return}completed.add(id);points+=reward;render();showToast('Demo task completed! +'+reward+' points');}
+function demoLink(e){e.preventDefault();showToast('Add your official social channel URL here.')}
+function requestWithdrawal(e){e.preventDefault();const amount=Number(document.getElementById('points').value);if(amount>points){showToast('Not enough demo points.');return}if(amount<1){showToast('Enter a valid points amount.');return}showToast('Demo only: no payment request was sent.');e.target.reset()}
+render();
+</script>
+</body></html>
